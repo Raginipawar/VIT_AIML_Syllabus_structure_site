@@ -1,0 +1,9 @@
+# Raw source uploads — not needed by the live site, and E_TY.xlsx contains
+# real students' mobile numbers/emails that should never be public.
+E_TY.xlsx
+/images/
+/All faculty images/
+
+# Editor/tool-local config, not part of the site
+.claude/
+.vscode/

@@ -1,0 +1,739 @@
+/* ==========================================================================
+   style.css
+   VIT-Pune inspired theme: deep navy + maroon/gold accents.
+   Layered on top of Bootstrap 5 (no other CSS framework used).
+   ========================================================================== */
+
+:root {
+  --vit-navy: #0b1f4b;
+  --vit-navy-2: #13306e;
+  --vit-navy-dark: #071230;
+  --vit-maroon: #7a1730;
+  --vit-maroon-2: #9c1f3d;
+  --vit-gold: #f4d47c;
+  --vit-gold-dark: #ddb457;
+  --vit-bg: #f5f7fb;
+  --vit-text: #2b2f3a;
+  --vit-text-muted: #5c6272;
+  --vit-radius: 14px;
+  --vit-shadow: 0 10px 30px rgba(11, 31, 75, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: var(--vit-text);
+  background-color: var(--vit-bg);
+  line-height: 1.65;
+}
+
+/* Goes past Bootstrap's py-5 cap (3rem) for a noticeably roomier feel */
+.vit-content-pad { padding-top: 4.75rem; padding-bottom: 4.75rem; }
+
+h1, h2, h3, h4, h5, h6, .vit-hero-title {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--vit-navy);
+  color: #fff;
+  padding: 8px 16px;
+  z-index: 2000;
+}
+.skip-link:focus { top: 0; }
+
+/* ---------------------------------------------------------------------- */
+/* Utility strip                                                          */
+/* ---------------------------------------------------------------------- */
+.vit-utility-strip {
+  background: var(--vit-navy-dark);
+  color: #cdd6ea;
+  font-size: 0.8rem;
+}
+.vit-utility-link { color: #cdd6ea; text-decoration: none; }
+.vit-utility-link:hover { color: var(--vit-gold); }
+
+/* ---------------------------------------------------------------------- */
+/* Navbar                                                                  */
+/* ---------------------------------------------------------------------- */
+.vit-navbar {
+  background: linear-gradient(180deg, var(--vit-navy) 0%, #0e2559 100%);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  z-index: 1030;
+}
+
+.vit-brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+.vit-brand-logo-wrap img { display: block; height: 34px; width: auto; }
+
+.vit-brand-logo-sm { padding: 4px 9px; border-radius: 6px; margin-right: 8px; }
+.vit-brand-logo-sm img { height: 20px; }
+
+.vit-brand-logo-lg { padding: 12px 20px; border-radius: 12px; }
+.vit-brand-logo-lg img { height: 48px; }
+
+.vit-social-center { gap: 0.6rem; }
+.vit-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.82rem;
+  padding: 6px 12px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 30px;
+  transition: all 0.2s ease;
+}
+.vit-social-pill:hover {
+  background: var(--vit-gold);
+  color: var(--vit-navy-dark);
+  border-color: var(--vit-gold);
+}
+
+.vit-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  background: var(--vit-maroon);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: background 0.2s ease;
+}
+.vit-menu-btn:hover { background: var(--vit-maroon-2); }
+.vit-menu-btn i { font-size: 1.3rem; }
+
+/* Offcanvas menu */
+.vit-offcanvas {
+  background: linear-gradient(180deg, var(--vit-navy) 0%, var(--vit-navy-dark) 100%);
+  color: #fff;
+  width: 320px;
+}
+.vit-offcanvas .offcanvas-title { color: #fff; display:flex; align-items:center; }
+.vit-menu-nav .nav-link {
+  color: #dfe6f5;
+  font-size: 1.05rem;
+  font-weight: 500;
+  padding: 14px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: all 0.2s ease;
+}
+.vit-menu-nav .nav-link i { width: 26px; display:inline-block; color: var(--vit-gold); }
+.vit-menu-nav .nav-link:hover,
+.vit-menu-nav .nav-link.active {
+  color: var(--vit-gold);
+  padding-left: 18px;
+}
+.vit-menu-social a { color: #cdd6ea; font-size: 1.3rem; }
+.vit-menu-social a:hover { color: var(--vit-gold); }
+
+/* ---------------------------------------------------------------------- */
+/* Page / section base                                                    */
+/* ---------------------------------------------------------------------- */
+.vit-section { min-height: 60vh; }
+
+.vit-page-header {
+  background: linear-gradient(120deg, var(--vit-navy) 0%, var(--vit-navy-2) 100%);
+  color: #fff;
+  padding: 9rem 0;
+  margin-bottom: 0;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+.vit-page-header h1 { font-weight: 700; font-size: 2rem; margin-bottom: 0.65rem; position: relative; z-index: 1; }
+.vit-page-header p { position: relative; z-index: 1; }
+
+/* Each page's header gets its own photo, faded behind a lighter navy
+   tint (vs. the hero card's darker overlay) so the image stays visible
+   while the white heading text stays readable. */
+#academics .vit-page-header {
+  background-image:
+    linear-gradient(120deg, rgba(11,31,75,0.8) 0%, rgba(19,48,110,0.72) 100%),
+    url('../assets/academics-bg.webp');
+}
+#studyatvit .vit-page-header {
+  background-image:
+    linear-gradient(120deg, rgba(11,31,75,0.8) 0%, rgba(19,48,110,0.72) 100%),
+    url('../assets/study-bg.webp');
+}
+#about .vit-page-header {
+  background-image:
+    linear-gradient(120deg, rgba(11,31,75,0.8) 0%, rgba(19,48,110,0.72) 100%),
+    url('../assets/about-bg.webp');
+}
+#aimldept .vit-page-header {
+  background-image:
+    linear-gradient(120deg, rgba(11,31,75,0.8) 0%, rgba(19,48,110,0.72) 100%),
+    url('../assets/aimldept-bg.jpg');
+}
+
+.vit-section-title {
+  font-weight: 700;
+  color: var(--vit-navy);
+}
+.vit-section-sub { color: var(--vit-text-muted); }
+
+.vit-h3 {
+  font-weight: 700;
+  color: var(--vit-navy);
+  border-left: 5px solid var(--vit-maroon);
+  padding-left: 12px;
+  margin-bottom: 2.25rem;
+}
+
+.vit-body-text { color: var(--vit-text-muted); line-height: 1.8; }
+
+/* ---------------------------------------------------------------------- */
+/* Hero (Home)                                                             */
+/* ---------------------------------------------------------------------- */
+.vit-hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(232,177,58,0.18), transparent 45%),
+    linear-gradient(120deg, rgba(7,18,48,0.82) 0%, rgba(11,31,75,0.78) 55%, rgba(19,48,110,0.75) 100%),
+    url('../assets/campus-photo.webp');
+  background-size: cover;
+  background-position: center 20%;
+  color: #fff;
+  min-height: 72vh;
+  display: flex;
+  align-items: center;
+}
+.vit-hero .container { padding-top: 11.5rem; padding-bottom: 11.5rem; }
+.vit-hero-title {
+  font-weight: 800;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  line-height: 1.3;
+  margin-bottom: 1.75rem;
+}
+.vit-hero-title span { color: var(--vit-gold); }
+.vit-hero-sub { color: #cdd6ea; font-size: 1.05rem; max-width: 560px; }
+
+.vit-btn-gold {
+  background: var(--vit-gold);
+  border-color: var(--vit-gold);
+  color: var(--vit-navy-dark);
+  font-weight: 600;
+}
+.vit-btn-gold:hover { background: var(--vit-gold-dark); border-color: var(--vit-gold-dark); color: var(--vit-navy-dark); }
+
+.vit-btn-outline-light {
+  border: 2px solid rgba(255,255,255,0.6);
+  color: #fff;
+  font-weight: 600;
+  background: transparent;
+}
+.vit-btn-outline-light:hover { background: #fff; color: var(--vit-navy); }
+
+.vit-hero-card {
+  position: relative;
+  background:
+    linear-gradient(165deg, rgba(11,31,75,0.90) 0%, rgba(19,48,110,0.84) 100%),
+    url('../assets/campus-photo.webp') center/cover no-repeat;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: var(--vit-radius);
+  padding: 3.5rem 2.5rem;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: var(--vit-shadow);
+}
+
+/* Stats strip — kept as a slim, compact bar on purpose (not part of the
+   general spacing pass below) */
+.vit-stats-strip {
+  background: var(--vit-maroon);
+  padding: 0.5rem 0;
+  color: #fff;
+}
+.vit-stat-item .vit-stat-value {
+  font-weight: 800;
+  font-size: 0.95rem;
+  font-family: 'Poppins', sans-serif;
+  color: var(--vit-gold);
+  line-height: 1.3;
+}
+.vit-stat-item .vit-stat-label {
+  font-size: 0.56rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Home tiles — photo cards with an overlaid label, styled after the
+   vit.edu homepage's own tile pattern (photo + colour label chip). */
+.vit-tile {
+  background: #fff;
+  border-radius: var(--vit-radius);
+  box-shadow: var(--vit-shadow);
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid #eef0f6;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+.vit-tile:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(11,31,75,0.14);
+}
+.vit-tile-photo {
+  position: relative;
+  height: 260px;
+  background-size: cover;
+  background-position: center;
+}
+.vit-tile-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7,18,48,0) 45%, rgba(7,18,48,0.78) 100%);
+}
+.vit-tile-label {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.1rem;
+  z-index: 1;
+  background: var(--vit-gold);
+  color: var(--vit-navy-dark);
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 9px 18px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+}
+/* Fallback tile style for sections with no photo yet (e.g. AIML Department) */
+.vit-tile-photo-icon {
+  background: linear-gradient(135deg, var(--vit-navy) 0%, var(--vit-navy-2) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vit-tile-photo-icon i { font-size: 3.5rem; color: var(--vit-gold); opacity: 0.85; }
+
+/* ---------------------------------------------------------------------- */
+/* AIML Department — Faculty grid                                        */
+/* ---------------------------------------------------------------------- */
+.vit-faculty-card {
+  background: #fff;
+  border: 1px solid #e5e9f2;
+  border-radius: var(--vit-radius);
+  padding: 2rem 1.5rem;
+  height: 100%;
+  text-align: center;
+  box-shadow: var(--vit-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.vit-faculty-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(11,31,75,0.14);
+}
+.vit-faculty-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  margin: 0 auto 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--vit-navy) 0%, var(--vit-navy-2) 100%);
+  color: var(--vit-gold);
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+.vit-faculty-photo {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  margin: 0 auto 1.1rem;
+  border: 3px solid var(--vit-bg);
+  box-shadow: 0 2px 8px rgba(11,31,75,0.18);
+}
+.vit-faculty-card h6 {
+  font-weight: 700;
+  color: var(--vit-navy);
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  margin-bottom: 0.5rem;
+}
+.vit-faculty-card small { color: var(--vit-text-muted); }
+.vit-faculty-dept { color: var(--vit-text-muted); font-size: 0.78rem; margin-bottom: 0.5rem; }
+
+/* Repeats the official site's logo + department-name banner pattern
+   above the faculty grid on the AIML R&D page. */
+.vit-dept-banner {
+  background: #fff;
+  border-radius: var(--vit-radius);
+  overflow: hidden;
+  border: 1px solid #e5e9f2;
+  box-shadow: var(--vit-shadow);
+}
+.vit-dept-banner-top {
+  padding: 1.75rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+.vit-dept-banner-top img { height: 52px; width: auto; }
+.vit-dept-banner-bar {
+  background: var(--vit-navy-2);
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 1.1rem 1.5rem;
+}
+
+/* Accreditation strip */
+.vit-accred-strip { background: #eef1f8; }
+.vit-accred-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #dde2ef;
+  border-radius: 30px;
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--vit-navy);
+}
+.vit-accred-chip i { color: var(--vit-maroon); }
+
+/* ---------------------------------------------------------------------- */
+/* Breadcrumb (Academics)                                                  */
+/* ---------------------------------------------------------------------- */
+.vit-breadcrumb {
+  background: #fff;
+  border: 1px solid #e5e9f2;
+  border-radius: 10px;
+  padding: 20px 26px;
+  margin-bottom: 2.5rem;
+  font-weight: 500;
+}
+.vit-breadcrumb .breadcrumb-item a {
+  color: var(--vit-navy);
+  text-decoration: none;
+  cursor: pointer;
+}
+.vit-breadcrumb .breadcrumb-item a:hover { color: var(--vit-maroon); text-decoration: underline; }
+.vit-breadcrumb .breadcrumb-item.active { color: var(--vit-maroon); font-weight: 600; }
+
+/* ---------------------------------------------------------------------- */
+/* Academics drill-down cards                                             */
+/* ---------------------------------------------------------------------- */
+.vit-grid-heading {
+  font-weight: 700;
+  color: var(--vit-navy);
+  margin-bottom: 2.5rem;
+}
+
+.vit-drill-card {
+  background: #fff;
+  border: 1px solid #e5e9f2;
+  border-radius: var(--vit-radius);
+  padding: 2.75rem 2rem;
+  height: 100%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+.vit-drill-card:hover {
+  border-color: var(--vit-gold);
+  box-shadow: var(--vit-shadow);
+  transform: translateY(-4px);
+}
+.vit-drill-card .vit-drill-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--vit-navy);
+  color: var(--vit-gold);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.1rem;
+  font-weight: 700;
+}
+.vit-drill-card h6 { font-weight: 700; color: var(--vit-navy); margin-bottom: 0.4rem; }
+.vit-drill-card small { color: var(--vit-text-muted); }
+
+.vit-track-card {
+  border-left: 5px solid var(--vit-maroon);
+}
+.vit-track-card .vit-drill-icon { background: var(--vit-maroon); }
+
+.vit-div-btn {
+  width: 100%;
+  padding: 1.25rem 0.5rem;
+  border-radius: var(--vit-radius);
+  border: 2px solid var(--vit-navy);
+  background: #fff;
+  color: var(--vit-navy);
+  font-weight: 700;
+  font-size: 1.3rem;
+  transition: all 0.2s ease;
+}
+.vit-div-btn:hover, .vit-div-btn:focus {
+  background: var(--vit-navy);
+  color: #fff;
+}
+.vit-div-btn small { display: block; font-size: 0.7rem; font-weight: 500; margin-top: 4px; }
+
+.vit-group-card {
+  background: #fff;
+  border: 1px solid #e5e9f2;
+  border-radius: var(--vit-radius);
+  padding: 2.25rem;
+  height: 100%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.vit-group-card:hover { box-shadow: var(--vit-shadow); border-color: var(--vit-gold); }
+.vit-group-card .vit-group-badge {
+  display: inline-block;
+  background: var(--vit-navy);
+  color: var(--vit-gold);
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  margin-bottom: 1.1rem;
+}
+.vit-group-card h6 { font-weight: 600; color: var(--vit-text); margin-bottom: 0.85rem; min-height: 2.6em; }
+.vit-group-card .vit-group-meta { color: var(--vit-text-muted); font-size: 0.82rem; }
+
+.vit-member-table thead th {
+  background: var(--vit-navy);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+}
+.vit-member-table td { vertical-align: middle; }
+.vit-member-avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--vit-gold);
+  color: var(--vit-navy-dark);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-right: 10px;
+}
+
+.vit-group-detail-card {
+  background: linear-gradient(120deg, var(--vit-navy) 0%, var(--vit-navy-2) 100%);
+  color: #fff;
+  border-radius: var(--vit-radius);
+  padding: 2.75rem;
+  margin-bottom: 2.5rem;
+}
+.vit-group-detail-card h4 { font-weight: 700; margin-bottom: 0.6rem; }
+.vit-group-detail-card .vit-project-title { color: var(--vit-gold); font-weight: 600; }
+
+.vit-back-btn {
+  border: 1px solid var(--vit-navy);
+  color: var(--vit-navy);
+  background: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 16px;
+  margin-bottom: 1.5rem;
+}
+.vit-back-btn:hover { background: var(--vit-navy); color: #fff; }
+
+.vit-data-note {
+  font-size: 0.8rem;
+  color: var(--vit-text-muted);
+  border-top: 1px dashed #d6dbe8;
+  padding-top: 14px;
+  margin-top: 1.75rem;
+}
+
+/* ---------------------------------------------------------------------- */
+/* DT — Conference / CFP ticker                                          */
+/* ---------------------------------------------------------------------- */
+.vit-conf-ticker-wrap {
+  background: #fff;
+  border: 1px solid #e5e9f2;
+  border-radius: var(--vit-radius);
+  padding: 16px 0;
+  overflow: hidden;
+  box-shadow: var(--vit-shadow);
+}
+.vit-conf-ticker-label {
+  font-weight: 700;
+  color: var(--vit-navy);
+  font-size: 0.85rem;
+  padding: 0 20px 12px;
+  border-bottom: 1px solid #eef0f6;
+  margin-bottom: 12px;
+}
+.vit-conf-ticker {
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.vit-conf-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: vitConfScroll 45s linear infinite;
+}
+.vit-conf-ticker:hover .vit-conf-track { animation-play-state: paused; }
+.vit-conf-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  margin: 0 10px;
+  border-radius: 30px;
+  background: var(--vit-bg);
+  border: 1px solid #e5e9f2;
+  text-decoration: none;
+  color: var(--vit-text);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.vit-conf-item:hover { background: var(--vit-navy); color: #fff; border-color: var(--vit-navy); }
+.vit-conf-item:hover .vit-conf-when { color: #cdd6ea; }
+.vit-conf-org {
+  background: var(--vit-maroon);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.68rem;
+  padding: 3px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+.vit-conf-name { font-weight: 600; }
+.vit-conf-when { color: var(--vit-text-muted); font-size: 0.78rem; }
+.vit-conf-link-icon { font-size: 0.7rem; opacity: 0.55; }
+@keyframes vitConfScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vit-conf-track { animation: none; }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Study at VIT accordion                                                 */
+/* ---------------------------------------------------------------------- */
+.vit-alert-note {
+  background: #fff6e0;
+  border: 1px solid var(--vit-gold);
+  color: #6b4e04;
+  border-radius: 10px;
+}
+#studyAccordion .accordion-button {
+  font-weight: 700;
+  color: var(--vit-navy);
+  background: #fff;
+}
+#studyAccordion .accordion-button:not(.collapsed) {
+  background: var(--vit-navy);
+  color: #fff;
+}
+#studyAccordion .accordion-button:not(.collapsed) .vit-module-badge {
+  background: var(--vit-gold);
+  color: var(--vit-navy-dark);
+}
+.vit-module-badge {
+  background: var(--vit-maroon);
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-left: 10px;
+}
+#studyAccordion .accordion-body { padding: 2rem 1.5rem; }
+#studyAccordion .accordion-body ul { margin-bottom: 0; }
+#studyAccordion .accordion-body li { padding: 6px 0; color: var(--vit-text-muted); }
+
+/* ---------------------------------------------------------------------- */
+/* About section                                                          */
+/* ---------------------------------------------------------------------- */
+.vit-vm-card {
+  background: #fff;
+  border-radius: var(--vit-radius);
+  border: 1px solid #e5e9f2;
+  padding: 2.5rem;
+  height: 100%;
+  box-shadow: var(--vit-shadow);
+}
+.vit-vm-card h5 { color: var(--vit-navy); font-weight: 700; margin-bottom: 1.1rem; }
+.vit-vm-card p, .vit-vm-card li { color: var(--vit-text-muted); }
+.vit-vm-card li { margin-bottom: 10px; }
+
+.vit-info-card {
+  background: var(--vit-navy);
+  color: #fff;
+  border-radius: var(--vit-radius);
+  padding: 2.5rem;
+}
+.vit-info-card li { padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.12); font-size: 0.92rem; }
+.vit-info-card li:last-child { border-bottom: none; }
+.vit-info-card li i { color: var(--vit-gold); margin-right: 8px; }
+
+.vit-table thead th { background: var(--vit-navy); color: #fff; border: none; }
+.vit-table td { color: var(--vit-text-muted); }
+
+.vit-numbered-list li { color: var(--vit-text-muted); margin-bottom: 12px; padding-left: 4px; }
+
+/* ---------------------------------------------------------------------- */
+/* Footer                                                                  */
+/* ---------------------------------------------------------------------- */
+.vit-footer {
+  background: var(--vit-navy-dark);
+  color: #cdd6ea;
+}
+.vit-footer h6 { font-weight: 700; }
+.vit-footer-links li { margin-bottom: 8px; }
+.vit-footer-links a { color: #cdd6ea; text-decoration: none; font-size: 0.92rem; }
+.vit-footer-links a:hover { color: var(--vit-gold); }
+.vit-footer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  margin-right: 8px;
+  text-decoration: none;
+}
+.vit-footer-icon:hover { background: var(--vit-gold); border-color: var(--vit-gold); color: var(--vit-navy-dark); }
+
+/* ---------------------------------------------------------------------- */
+/* Misc / responsive                                                      */
+/* ---------------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  .vit-brand-logo-wrap img { height: 26px; }
+  .vit-hero-title { font-size: 1.6rem; }
+}
+
+.vit-fade-in { animation: vitFadeIn 0.35s ease; }
+@keyframes vitFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
