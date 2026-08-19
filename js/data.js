@@ -96,9 +96,10 @@ const FACULTY_DATA = [
    published on it yet), so these are shown as category labels only —
    nothing here is invented data.
    -------------------------------------------------------------------------- */
-const STUDENT_RESEARCH_CATEGORIES = [
-  "Student Research", "Student Publication", "Student Patent", "Industry Sponsored Projects"
-];
+const STUDENT_RESEARCH_DATA = {
+  intro: "Alongside coursework, students in the programme are encouraged to take up research early — publishing papers, filing patents, and working on industry-sponsored projects under faculty guidance.",
+  categories: ["Student Research", "Student Publication", "Student Patent", "Industry Sponsored Projects"]
+};
 const RESEARCH_CATEGORIES = [
   "Faculty Research", "Patents & Grants", "Innovation & Competency", "Sponsored Projects"
 ];

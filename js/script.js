@@ -33,8 +33,13 @@ $(function () {
     var offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvasEl);
     if (offcanvasInstance) offcanvasInstance.hide();
 
-    // Scroll back to top of the page content
-    $("html, body").animate({ scrollTop: 0 }, 200);
+    // Jump to top instantly (not animated) — the content underneath has
+    // already been swapped to the new page, so animating the scroll
+    // position here would visibly scroll through the NEW page's content
+    // from wherever the old page's scroll position happened to be, which
+    // reads as a random jump rather than a transition. The .vit-fade-in
+    // class above is what actually provides the smooth transition.
+    window.scrollTo(0, 0);
   }
 
   // Rebuilds academicsState from the hash segments after "academics"
@@ -253,8 +258,9 @@ $(function () {
   }
 
   function renderStudentResearch() {
+    $("#studentResearchIntro").text(STUDENT_RESEARCH_DATA.intro);
     var $cats = $("#studentResearchCategories").empty();
-    STUDENT_RESEARCH_CATEGORIES.forEach(function (c) {
+    STUDENT_RESEARCH_DATA.categories.forEach(function (c) {
       $cats.append(
         '<div class="col-auto"><span class="vit-accred-chip"><i class="bi bi-mortarboard-fill"></i>' + c + "</span></div>"
       );
