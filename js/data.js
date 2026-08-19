@@ -90,16 +90,34 @@ const FACULTY_DATA = [
 })();
 
 /* --------------------------------------------------------------------------
-   AIML R&D — Research categories
-   Source: www.vit.edu/CSE-AI-ML/research/. The real page only has category
-   headings with empty per-year data tables (no actual papers/patents are
-   published on it yet), so these are shown as category labels only —
-   nothing here is invented data.
+   AIML R&D — Student Research (Student Publications table)
+   Source: www.vit.edu/CSE-AI-ML/research/ (Student Publication tab), copied
+   directly from the real table by the student. This is page 1 of that
+   table on the real site (it's paginated across 4 pages) — only what was
+   supplied is reproduced here, nothing invented or extrapolated.
    -------------------------------------------------------------------------- */
-const STUDENT_RESEARCH_DATA = {
-  intro: "Alongside coursework, students in the programme are encouraged to take up research early — publishing papers, filing patents, and working on industry-sponsored projects under faculty guidance.",
-  categories: ["Student Research", "Student Publication", "Student Patent", "Industry Sponsored Projects"]
-};
+const STUDENT_RESEARCH_PAPERS = [
+  { div: "SY-B", author: "Bhargav Milind Rokade", title: "Machine Learning-Enabled Robotic Trash Collector", date: "3/12/2024", venue: "2024 4th International Conference on Sustainable Expert Systems (ICSES)" },
+  { div: "FY", author: "Pranay Kuhite", title: "Communify: Website for Intra-College Communication", date: "10/29/2023", venue: "Ijraset Journal For Research in Applied Science and Engineering Technology" },
+  { div: "SY-A", author: "Pranay Kuhite", title: "Bike Speed Regulator", date: "5/5/2024", venue: "International Journal of Novel Research and Development" },
+  { div: "SY-A", author: "Shankar Rakh", title: "Bike Speed Regulator", date: "5/5/2024", venue: "International Journal of Novel Research and Development" },
+  { div: "SY-A", author: "Shubham Pathak", title: "Bike Speed Regulator", date: "5/5/2024", venue: "International Journal of Novel Research and Development" },
+  { div: "SY-A", author: "Shubham Patil", title: "Bike Speed Regulator", date: "5/5/2024", venue: "International Journal of Novel Research and Development" },
+  { div: "FY", author: "Yuva Teja Goud B", title: "Smart Waste Management Using IoT", date: "", venue: "International Journal of Innovative Research in Technology" },
+  { div: "SY-A", author: "Yuva Teja Goud B", title: "Trip Planning and Recommendation System with AI Chatbot", date: "", venue: "International Journal of Scientific Research in Engineering and Management" },
+  { div: "SY-B", author: "Yuva Teja Goud B", title: "Smart Laser Home Security System with ESP8266: Real-Time Monitoring and Intrusion Detection via IoT Integration", date: "", venue: "GIS Science Journal" },
+  { div: "TY-A", author: "Aryan Jadhav", title: "Virtual Violin Tutor", date: "", venue: "" },
+  { div: "TY-A", author: "Aryan Jadhav", title: "Passion Belief System", date: "", venue: "" },
+  { div: "TY-A", author: "Aakanksha Mishra", title: "Virtual Violin Tutor", date: "", venue: "IJIRT" },
+  { div: "TY-A", author: "Priyanka Gaikwad", title: "Gas Leakage Detection and Monitoring System Using MQ2", date: "13-May-23", venue: "IJIRT" },
+  { div: "TY-A", author: "Priyanka Gaikwad", title: "Smart Parking System Using Machine Learning", date: "30-Nov-23", venue: "IJIRT" },
+  { div: "TY-A", author: "Priyanka Gaikwad", title: "Adaptive Matrix Headlights", date: "", venue: "" },
+  { div: "TY-A", author: "Priyanka Gaikwad", title: "Virtual Violin Tutor", date: "", venue: "" },
+  { div: "SY-A", author: "Om Bhavsar", title: "SeeThrough: Leveraging Augmented Reality for Mechanical Systems", date: "29-Nov-24", venue: "IJIRT" },
+  { div: "SY-A", author: "Vaishnav Bhor", title: "SeeThrough: Leveraging Augmented Reality for Mechanical Systems", date: "29-Nov-24", venue: "IJIRT" },
+  { div: "SY-A", author: "Dishali Bhoir", title: "SeeThrough: Leveraging Augmented Reality for Mechanical Systems", date: "29-Nov-24", venue: "IJIRT" },
+  { div: "SY-A", author: "Aakanksha Bhusewar", title: "SeeThrough: Leveraging Augmented Reality for Mechanical Systems", date: "29-Nov-24", venue: "IJIRT" }
+];
 const RESEARCH_CATEGORIES = [
   "Faculty Research", "Patents & Grants", "Innovation & Competency", "Sponsored Projects"
 ];

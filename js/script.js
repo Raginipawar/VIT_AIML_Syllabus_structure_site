@@ -258,11 +258,14 @@ $(function () {
   }
 
   function renderStudentResearch() {
-    $("#studentResearchIntro").text(STUDENT_RESEARCH_DATA.intro);
-    var $cats = $("#studentResearchCategories").empty();
-    STUDENT_RESEARCH_DATA.categories.forEach(function (c) {
-      $cats.append(
-        '<div class="col-auto"><span class="vit-accred-chip"><i class="bi bi-mortarboard-fill"></i>' + c + "</span></div>"
+    var $rows = $("#studentResearchGrid").empty();
+    STUDENT_RESEARCH_PAPERS.forEach(function (p) {
+      $rows.append(
+        "<tr><td>" + p.div + "</td>" +
+        "<td>" + p.author + "</td>" +
+        "<td>" + p.title + "</td>" +
+        "<td>" + p.date + "</td>" +
+        "<td>" + p.venue + "</td></tr>"
       );
     });
   }
